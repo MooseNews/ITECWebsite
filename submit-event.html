@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Submit an Event – CampusTravel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Georgia&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="top-bar"></div>
+
+  <header class="site-header">
+    <button class="menu-btn" aria-label="Open menu" onclick="toggleSidebar()">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="index.html" class="logo-link">\- CT -/</a>
+    <a href="index.html" class="back-link">← Back</a>
+  </header>
+
+  <main>
+    <h1 class="page-title">Submit an Event</h1>
+
+    <div class="form-card">
+      <p class="form-intro">
+        Know of a free or low-cost event, hangout, or activity? Add it so other students can find it.
+      </p>
+
+      <form action="#" method="post" onsubmit="return handleSubmit(event)">
+        <div class="form-group">
+          <label for="title">Event Title</label>
+          <input type="text" id="title" name="title" required placeholder="e.g. Free outdoor yoga at the canal">
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" required placeholder="Short description of what it is and why someone should go"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="date">Date of Event</label>
+          <input type="date" id="date" name="date" required>
+        </div>
+
+        <div class="form-group">
+          <label for="category">Category</label>
+          <select id="category" name="category" required>
+            <option value="">Select a category</option>
+            <option>Outdoor</option>
+            <option>Markets</option>
+            <option>Hangouts</option>
+            <option>Workshops</option>
+            <option>Music</option>
+            <option>Cultural</option>
+            <option>Recreation</option>
+            <option>Food</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Near which campus?</label>
+          <div class="radio-row">
+            <label><input type="radio" name="campus" value="carleton"> Carleton</label>
+            <label><input type="radio" name="campus" value="uottawa"> UOttawa</label>
+            <label><input type="radio" name="campus" value="either"> Either / Both</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Free or Low-Cost?</label>
+          <div class="checkbox-row">
+            <label>
+              <input type="checkbox" name="free" required>
+              This event is free or costs very little (under $20)
+            </label>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn large">Submit Event</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    Made by students, for students · CampusTravel
+  </footer>
+
+  <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+  <aside class="sidebar" id="sidebar">
+    <button class="menu-btn" onclick="toggleSidebar()" aria-label="Close menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="browse-events.html">Browse Events</a>
+      <a href="near-campus.html">Near Campus</a>
+      <a href="categories.html">Categories</a>
+      <a href="map.html">Map</a>
+      <a href="about.html">About</a>
+      <a href="submit-event.html">Submit Event</a>
+    </nav>
+  </aside>
+
+  <script>
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+      document.getElementById('overlay').classList.toggle('show');
+    }
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      alert('Thanks! Your event has been submitted and will appear after a short review.');
+      e.target.reset();
+      return false;
+    }
+  </script>
+</body>
+</html>

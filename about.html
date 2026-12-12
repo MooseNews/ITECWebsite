@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About – CampusTravel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Georgia&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="top-bar"></div>
+
+  <header class="site-header">
+    <button class="menu-btn" aria-label="Open menu" onclick="toggleSidebar()">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="index.html" class="logo-link">\- CT -/</a>
+    <a href="index.html" class="back-link">← Back</a>
+  </header>
+
+  <main>
+    <h1 class="page-title">About CampusTravel</h1>
+
+    <div class="form-card" style="max-width:720px">
+      <h2 style="font-size:1.5rem; margin-bottom:1rem; font-family:var(--font-serif)">Why this exists</h2>
+      <p style="font-size:1.15rem; margin-bottom:1.5rem; line-height:1.55">
+        Many students want to get out of residence or the library but hit the same barriers: limited cash, scattered information, and events that feel tedious to plan. CampusTravel gathers free and low-cost options in one place, with filters that match how students actually want to spend their precious time away from school stress.
+      </p>
+
+      <h2 style="font-size:1.5rem; margin-bottom:1rem; font-family:var(--font-serif)">Common questions</h2>
+      <p style="font-size:1.1rem; margin-bottom:0.75rem"><strong>Is everything free?</strong><br>
+        Everything listed is free or costs very little to attend (under ~$20). We only accept those submissions.
+      </p>
+      <p style="font-size:1.1rem; margin-bottom:0.75rem"><strong>Who can submit events?</strong><br>
+        Any student. Just use the Submit Event form — it only takes a minute.
+      </p>
+      <p style="font-size:1.1rem"><strong>Made by students, for students.</strong><br>
+        That’s the whole point.
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    Made by students, for students · CampusTravel
+  </footer>
+
+  <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+  <aside class="sidebar" id="sidebar">
+    <button class="menu-btn" onclick="toggleSidebar()" aria-label="Close menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="browse-events.html">Browse Events</a>
+      <a href="near-campus.html">Near Campus</a>
+      <a href="categories.html">Categories</a>
+      <a href="map.html">Map</a>
+      <a href="about.html">About</a>
+      <a href="submit-event.html">Submit Event</a>
+    </nav>
+  </aside>
+
+  <script>
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+      document.getElementById('overlay').classList.toggle('show');
+    }
+  </script>
+</body>
+</html>

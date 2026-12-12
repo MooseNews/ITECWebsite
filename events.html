@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events – CampusTravel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Georgia&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="top-bar"></div>
+
+  <header class="site-header">
+    <button class="menu-btn" aria-label="Open menu" onclick="toggleSidebar()">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="index.html" class="logo-link">\- CT -/</a>
+    <a href="javascript:history.back()" class="back-link">← Back</a>
+  </header>
+
+  <main>
+    <h1 class="page-title" id="page-heading">Events</h1>
+
+    <div class="filters">
+      <button class="chip active">All</button>
+      <button class="chip">Today</button>
+      <button class="chip">This Weekend</button>
+      <button class="chip">Outdoor</button>
+      <button class="chip">Free</button>
+      <button class="chip">Near Carleton</button>
+      <button class="chip">Near UOttawa</button>
+    </div>
+
+    <div class="event-grid">
+      <!-- Sample cards – replace with real data later -->
+      <article class="event-card">
+        <h3>Canal Skate &amp; Hot Chocolate</h3>
+        <p class="event-meta">Sat 2–5 pm · Rideau Canal</p>
+        <span class="badge">Free</span>
+        <p class="event-desc">Bring your skates (or rent) and join other students for an afternoon on the ice. Hot chocolate station nearby.</p>
+      </article>
+
+      <article class="event-card">
+        <h3>ByWard Market Wander</h3>
+        <p class="event-meta">Sun 11 am · ByWard Market</p>
+        <span class="badge">Free</span>
+        <p class="event-desc">Low-key group meet-up to explore the market, grab free samples, and people-watch. No agenda required.</p>
+      </article>
+
+      <article class="event-card">
+        <h3>Campus Board Game Night</h3>
+        <p class="event-meta">Fri 7 pm · Carleton Residence Lounge</p>
+        <span class="badge">Free</span>
+        <p class="event-desc">Open board-game night. Bring a friend or come solo — plenty of seats and snacks.</p>
+      </article>
+
+      <article class="event-card">
+        <h3>Hogs Back Falls Walk</h3>
+        <p class="event-meta">Anytime · Hogs Back Park</p>
+        <span class="badge">Free</span>
+        <p class="event-desc">Easy nature escape 10–15 min from campus. Great for clearing your head between assignments.</p>
+      </article>
+
+      <article class="event-card">
+        <h3>Open Mic – Coffeehouse</h3>
+        <p class="event-meta">Thu 8 pm · Near UOttawa</p>
+        <span class="badge">Free</span>
+        <p class="event-desc">Student open mic. Sign up on the night or just come listen. Supportive crowd.</p>
+      </article>
+
+      <article class="event-card">
+        <h3>Free Museum Thursday</h3>
+        <p class="event-meta">Thu all day · National Gallery</p>
+        <span class="badge">Free</span>
+        <p class="event-desc">Many Ottawa museums have free or pay-what-you-can evenings. Check the exact time before you go.</p>
+      </article>
+    </div>
+
+    <button class="btn load-more">Load more</button>
+  </main>
+
+  <footer>
+    Made by students, for students · CampusTravel
+  </footer>
+
+  <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+  <aside class="sidebar" id="sidebar">
+    <button class="menu-btn" onclick="toggleSidebar()" aria-label="Close menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="browse-events.html">Browse Events</a>
+      <a href="near-campus.html">Near Campus</a>
+      <a href="categories.html">Categories</a>
+      <a href="map.html">Map</a>
+      <a href="about.html">About</a>
+      <a href="submit-event.html">Submit Event</a>
+    </nav>
+  </aside>
+
+  <script>
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+      document.getElementById('overlay').classList.toggle('show');
+    }
+
+    // Simple title update based on URL param
+    const params = new URLSearchParams(window.location.search);
+    const filter = params.get('filter');
+    const heading = document.getElementById('page-heading');
+    if (filter) {
+      const titles = {
+        today: 'Events today',
+        weekend: 'This weekend',
+        carleton: 'Near Carleton',
+        uottawa: 'Near UOttawa',
+        outdoor: 'Outdoor',
+        markets: 'Markets',
+        hangouts: 'Hangouts',
+        workshops: 'Workshops',
+        music: 'Music',
+        cultural: 'Cultural',
+        recreation: 'Recreation',
+        food: 'Food'
+      };
+      heading.textContent = titles[filter] || 'Events';
+    }
+  </script>
+</body>
+</html>

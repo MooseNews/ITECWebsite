@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusTravel – Free & low-cost things near campus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Georgia&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"> //CODE DONE BY CHATGPT
+</head>
+<body>
+  <div class="top-bar"></div>
+
+  <header class="site-header">
+    <button class="menu-btn" aria-label="Open menu" onclick="toggleSidebar()">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="index.html" class="logo-link">\- CT -/</a>
+    <div style="width:40px"></div> <!-- spacer -->
+  </header>
+
+  <main>
+    <section class="home-hero">
+      <h1>CampusTravel</h1>
+      <p class="slogan">Quick, easy and convenient</p>
+    </section>
+
+    <div class="btn-grid cols-3">
+      <a href="browse-events.html" class="btn">Browse Events</a>
+      <a href="near-campus.html" class="btn">Near Campus</a>
+      <a href="map.html" class="btn">Map</a>
+      <a href="categories.html" class="btn">Categories</a>
+      <a href="submit-event.html" class="btn">Submit Event</a>
+      <a href="about.html" class="btn">About</a>
+    </div>
+
+    <p class="overview">
+      CampusTravel collects free and low-cost events, hangouts, markets, workshops, and outdoor spots around Carleton and uOttawa so you can decide quickly without digging through multiple sites.
+    </p>
+  </main>
+
+  <footer>
+    Made by students, for students · CampusTravel
+  </footer>
+
+  <!-- Sidebar -->
+  <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+  <aside class="sidebar" id="sidebar">
+    <button class="menu-btn" onclick="toggleSidebar()" aria-label="Close menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="browse-events.html">Browse Events</a>
+      <a href="near-campus.html">Near Campus</a>
+      <a href="categories.html">Categories</a>
+      <a href="map.html">Map</a>
+      <a href="about.html">About</a>
+      <a href="submit-event.html">Submit Event</a>
+    </nav>
+  </aside>
+
+  <script>
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+      document.getElementById('overlay').classList.toggle('show');
+    }
+  </script>
+</body>
+</html>
